@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    # The project needs Xcode 16 or later (Swift 6 language mode, deployment
+    # target macOS 13). macos-26 ships Xcode 26 as the default, the same
+    # toolchain the app is developed with, so no xcode-select is needed.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Run unit tests
+        # The tests compile the protocol and policy sources directly and never
+        # use Bluetooth, so they run on a headless runner.
+        run: |
+          xcodebuild test \
+            -project BudsBar.xcodeproj \
+            -scheme BudsBar \
+            -destination 'platform=macOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO

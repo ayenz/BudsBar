@@ -1,0 +1,70 @@
+name: BudsBar
+options:
+  bundleIdPrefix: my.ayenz
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    ENABLE_APP_SANDBOX: NO
+targets:
+  BudsBar:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/BudsBar
+    dependencies:
+      - sdk: IOBluetooth.framework
+      - sdk: CoreAudio.framework
+    # xcodegen writes Sources/BudsBar/Info.plist from these properties on every
+    # `generate`. The file is committed so the sources are complete without
+    # xcodegen; edit the properties here, not the plist.
+    info:
+      path: Sources/BudsBar/Info.plist
+      properties:
+        CFBundleName: BudsBar
+        CFBundleDisplayName: BudsBar
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        CFBundleIconName: AppIcon
+        LSUIElement: true
+        LSMinimumSystemVersion: "13.0"
+        NSBluetoothAlwaysUsageDescription: BudsBar connects to your earbuds over Bluetooth to show battery and change settings.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: my.ayenz.budsbar
+        PRODUCT_NAME: BudsBar
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  BudsBarTests:
+    type: bundle.unit-test
+    platform: macOS
+    # Tests compile the protocol sources and the device matching rules
+    # directly (no host app), so running them never touches Bluetooth.
+    sources:
+      - path: Tests/BudsBarTests
+      - path: Sources/BudsBar/Protocol
+      - path: Sources/BudsBar/Device/DeviceMatching.swift
+      - path: Sources/BudsBar/Device/ConnectGate.swift
+      - path: Sources/BudsBar/Device/MicrophonePolicy.swift
+      - path: Sources/BudsBar/Device/ChannelHealth.swift
+      - path: Sources/BudsBar/Device/RememberedSettings.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: my.ayenz.budsbar.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  BudsBar:
+    build:
+      targets:
+        BudsBar: all
+        BudsBarTests: [test]
+    test:
+      targets:
+        - BudsBarTests

@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in BudsBar does not work as expected.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect the earbuds
+        2. Open the popover
+        3. ...
+  - type: input
+    id: model
+    attributes:
+      label: Earbuds model
+      placeholder: HUAWEI FreeBuds SE 4 ANC
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Earbuds firmware
+      description: Shown in BudsBar → Settings → About.
+      placeholder: 1.9.0.199
+  - type: input
+    id: budsbar-version
+    attributes:
+      label: BudsBar version
+      description: Shown in BudsBar → Settings → About.
+      placeholder: 0.1.0 (1)
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: macOS 26.1
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Debug log excerpt (optional)
+      description: |
+        Start BudsBar with `open -n /Applications/BudsBar.app --args --debug-log ~/Desktop/budsbar.log`,
+        reproduce the problem and paste the relevant lines. Replace the Bluetooth address of your
+        earbuds (for example with XX-XX-XX-XX-XX-XX) before posting.
+      render: text
